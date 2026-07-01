@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, Search, Bell } from 'lucide-react';
 import { useCalendarStore } from '../../store/useCalendarStore';
-import { format, addMonths, subMonths, setMonth, setDate } from 'date-fns';
+import { format, addMonths, subMonths } from 'date-fns';
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HOLIDAYS } from '../../constants/holidays';
