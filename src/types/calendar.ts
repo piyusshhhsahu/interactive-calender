@@ -15,6 +15,7 @@ export interface CalendarEvent {
   notes?: string;
   guests?: string[];
   reminder?: number; // Minutes before
+  completed?: boolean;
 }
 
 export type ViewType = 'dashboard' | 'month' | 'week' | 'day' | 'agenda';

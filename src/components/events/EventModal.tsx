@@ -37,6 +37,7 @@ export function EventModal({ isOpen, onClose }: EventModalProps) {
       category,
       priority: 'Medium' as EventPriority,
       color,
+      completed: false,
     });
     
     // Reset and close
@@ -57,9 +58,10 @@ export function EventModal({ isOpen, onClose }: EventModalProps) {
             onClick={onClose}
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.8, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            exit={{ opacity: 0, scale: 0.8, y: 40 }}
+            transition={{ type: "spring", damping: 15, stiffness: 300, bounce: 0.6 }}
             className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-card border border-border shadow-2xl rounded-2xl z-50 overflow-hidden"
           >
             <div className="flex justify-between items-center p-4 border-b border-border/50 bg-secondary/30">

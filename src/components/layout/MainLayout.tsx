@@ -1,5 +1,6 @@
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
+import { BottomNav } from './BottomNav';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -16,7 +17,7 @@ export function MainLayout({ children }: MainLayoutProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <div className="flex h-screen w-full bg-background overflow-hidden relative z-0">
+    <div className="flex flex-col md:flex-row h-[100dvh] w-full bg-background overflow-hidden relative z-0">
       {/* Animated Background Blobs */}
       <motion.div 
         animate={{ 
@@ -48,7 +49,7 @@ export function MainLayout({ children }: MainLayoutProps) {
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
               transition={{ duration: 0.2 }}
-              className="absolute inset-0 p-6 flex flex-col"
+              className="absolute inset-0 p-3 md:p-6 pb-20 md:pb-6 flex flex-col"
             >
               {children}
             </motion.div>
@@ -58,6 +59,8 @@ export function MainLayout({ children }: MainLayoutProps) {
         </main>
       </div>
       
+      
+      <BottomNav />
       <EventModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </div>
   );

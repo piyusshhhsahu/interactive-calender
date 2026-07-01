@@ -101,22 +101,24 @@ export function MonthView() {
   return (
     <DndContext onDragEnd={handleDragEnd}>
       <div className="flex flex-col h-full bg-card/60 backdrop-blur-md border border-border/50 shadow-sm rounded-xl overflow-hidden">
-        {/* Weekday Headers */}
-      <div className="grid grid-cols-7 border-b border-border/50 bg-secondary/20">
-        {weekDays.map((day) => (
-          <div key={day} className="py-2 text-center text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-            {day}
-          </div>
-        ))}
-      </div>
+        <div className="flex-1 overflow-x-auto custom-scrollbar">
+          <div className="min-w-[700px] h-full flex flex-col">
+            {/* Weekday Headers */}
+            <div className="grid grid-cols-7 border-b border-border/50 bg-secondary/20">
+              {weekDays.map((day) => (
+                <div key={day} className="py-2 text-center text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+                  {day}
+                </div>
+              ))}
+            </div>
 
-      {/* Calendar Grid */}
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
-        className="flex-1 grid grid-cols-7 grid-rows-5 lg:grid-rows-auto"
-      >
+            {/* Calendar Grid */}
+            <motion.div 
+              variants={containerVariants}
+              initial="hidden"
+              animate="show"
+              className="flex-1 grid grid-cols-7 grid-rows-5 lg:grid-rows-auto"
+            >
         {days.map((day, i) => {
           const isCurrentMonth = isSameMonth(day, monthStart);
           const isCurrentDay = isToday(day);
@@ -179,8 +181,10 @@ export function MonthView() {
             </DroppableDay>
           );
         })}
-      </motion.div>
-    </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
     </DndContext>
   );
 }

@@ -4,12 +4,23 @@ import { CalendarDays, CheckCircle2, Clock, Calendar as CalendarIcon, CheckSquar
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { useState } from 'react';
+import { MagicSuggestions } from '../widgets/MagicSuggestions';
 
 export function DashboardView() {
   const { events } = useCalendarStore();
   
-  const todayEvents = events.filter(e => isToday(parseISO(e.startDate)));
-  const weekEvents = events.filter(e => isThisWeek(parseISO(e.startDate)));
+  const todayEvents = events.filter(e => {
+    try {
+      if (!e.startDate) return false;
+      return isToday(parseISO(e.startDate));
+    } catch { return false; }
+  });
+  const weekEvents = events.filter(e => {
+    try {
+      if (!e.startDate) return false;
+      return isThisWeek(parseISO(e.startDate));
+    } catch { return false; }
+  });
 
   const [tasks, setTasks] = useState([
     { id: 1, title: 'Review PRs', completed: false },
@@ -68,6 +79,10 @@ export function DashboardView() {
             </div>
           </motion.div>
         ))}
+      </div>
+      
+      <div className="my-2">
+        <MagicSuggestions />
       </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1">

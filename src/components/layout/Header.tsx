@@ -65,11 +65,11 @@ export function Header() {
   };
 
   return (
-    <header className="h-16 border-b glass flex items-center justify-between px-6 z-10 sticky top-0">
-      <div className="flex items-center gap-6">
-        <div className="flex items-center gap-4">
-          <h2 className="text-xl font-semibold w-40">
-            {format(dateObj, 'MMMM yyyy')}
+    <header className="h-16 border-b glass flex items-center justify-between px-4 md:px-6 z-10 sticky top-0">
+      <div className="flex items-center gap-2 md:gap-6">
+        <div className="flex items-center gap-2 md:gap-4">
+          <h2 className="text-lg md:text-xl font-semibold w-auto md:w-40 truncate">
+            {format(dateObj, 'MMM yyyy')}
           </h2>
           <div className="flex items-center gap-1 bg-secondary/30 rounded-lg p-1">
             <button
@@ -80,7 +80,7 @@ export function Header() {
             </button>
             <button
               onClick={handleToday}
-              className="px-3 py-1.5 text-sm font-medium rounded-md hover:bg-background/80 transition-colors"
+              className="hidden sm:block px-3 py-1.5 text-sm font-medium rounded-md hover:bg-background/80 transition-colors"
             >
               Today
             </button>

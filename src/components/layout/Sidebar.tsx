@@ -23,7 +23,7 @@ export function Sidebar() {
       <motion.aside
         initial={{ x: -250 }}
         animate={{ x: 0 }}
-        className="w-64 glass border-r h-full flex flex-col p-4 space-y-8 z-10"
+        className="w-64 glass border-r h-full hidden md:flex flex-col p-4 space-y-8 z-10"
       >
         <div className="flex items-center gap-2 px-2">
           <div className="w-8 h-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary">

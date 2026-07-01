@@ -15,7 +15,9 @@ export function WeekView() {
 
   return (
     <div className="flex flex-col h-full bg-card/60 backdrop-blur-md border border-border/50 shadow-sm rounded-xl overflow-hidden">
-      {/* Header */}
+      <div className="flex-1 overflow-x-auto custom-scrollbar flex flex-col">
+        <div className="min-w-[700px] h-full flex flex-col">
+          {/* Header */}
       <div className="flex border-b border-border/50 bg-secondary/20 ml-16">
         {days.map((day) => {
           const isCurrentDay = isToday(day);
@@ -82,6 +84,8 @@ export function WeekView() {
               })}
             </div>
           ))}
+        </div>
+          </div>
         </div>
       </div>
     </div>
